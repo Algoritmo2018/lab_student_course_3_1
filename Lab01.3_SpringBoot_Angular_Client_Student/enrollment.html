@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html ng-app="studentApp">
+<head>
+<meta charset="UTF-8">
+<title>Student Enrollment</title>
+<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+<style>
+body{font-family:Arial;margin:0}
+.header{background:#2a6cb6;color:white;padding:15px;font-size:22px}
+.container{padding:15px}
+table{width:100%;border-collapse:collapse;margin-top:10px}
+th{text-align:left;border-bottom:1px solid #ccc;padding:8px}
+td{padding:8px;border-bottom:1px solid #eee}
+button{background:#2a9fd8;color:white;border:0;padding:6px 12px;border-radius:4px;cursor:pointer}
+.detail{background:#2a6cb6;color:white;padding:12px;margin-top:10px;font-size:18px}
+</style>
+</head>
+<body ng-controller="StudentCtrl">
+<div class="header">Student Enrollment</div>
+<div class="container">
+  <div ng-if="selected">
+    <div class="detail">{{selected.firstName}} {{selected.surname}} {{selected.dept}} ${{selected.fees}}</div>
+  </div>
+  <label>Department</label>
+  <select ng-model="department" ng-change="filter()">
+    <option value="">All</option>
+    <option value="English Literature">English Literature</option>
+    <option value="Physics">Physics</option>
+  </select>
+  <table>
+    <tr><th>Id</th><th>FirstName</th><th>Surname</th><th></th></tr>
+    <tr ng-repeat="s in students">
+      <td>{{s.id}}</td><td>{{s.firstName}}</td><td>{{s.surname}}</td>
+      <td><button ng-click="select(s.id)">Select Student</button></td>
+    </tr>
+  </table>
+</div>
+<script>
+angular.module('studentApp', []).controller('StudentCtrl', function($scope, $http){
+  var BASE = 'http://localhost:8080/student';
+  $scope.loadAll = function(){
+    $http.get(BASE).then(function(r){ $scope.students = r.data; });
+  };
+  $scope.filter = function(){
+    if(!$scope.department){ $scope.loadAll(); return; }
+    $http.get(BASE + '/search/department/' + $scope.department).then(function(r){ $scope.students = r.data; });
+  };
+  $scope.select = function(id){
+    $http.get(BASE + '/' + id).then(function(r){ $scope.selected = r.data; });
+  };
+  $scope.loadAll();
+});
+</script>
+</body>
+</html>
