@@ -10,8 +10,11 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import com.student.core.Student;
+import com.student.exception.MyException;
 import com.student.repository.StudentRepository;
 import com.student.service.StudentService;
+import org.springframework.transaction.annotation.Transactional;
+import com.student.exception.MyException;
 
 @RestController
 @RequestMapping("/student")
@@ -39,9 +42,13 @@ public class StudentController {
         return studentService.getStudentsByDepartment(department);
     }
 
-    @PostMapping
-    public ResponseEntity<String> add(@RequestBody Student student) {
-        studentRepository.save(student);
-        return ResponseEntity.accepted().header("location", "/student/" + student.getId()).build();
+   @PostMapping
+@Transactional(rollbackFor = MyException.class)
+public ResponseEntity<String> add(@RequestBody Student student) throws MyException {
+    studentRepository.save(student);
+    if (student.getFees() > 200.00) {
+        throw new MyException("Blow Up");
     }
+    return ResponseEntity.accepted().header("location", "/student/" + student.getId()).build();
+}
 }
