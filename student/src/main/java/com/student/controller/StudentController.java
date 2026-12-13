@@ -1,5 +1,5 @@
 package com.student.controller;
-
+import org.springframework.web.bind.annotation.CrossOrigin;
 import java.util.Collection;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
@@ -15,6 +15,7 @@ import com.student.service.StudentService;
 
 @RestController
 @RequestMapping("/student")
+@CrossOrigin(origins = "http://localhost:5500")
 public class StudentController {
 
     @Autowired
