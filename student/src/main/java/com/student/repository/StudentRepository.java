@@ -9,6 +9,7 @@ import com.student.core.Student;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.transaction.annotation.Propagation;
 
+
 @RepositoryRestResource(collectionResourceRel = "student", path = "enrollments", excerptProjection = Person.class)
 public interface StudentRepository extends JpaRepository<Student, Long> {
 
