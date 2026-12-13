@@ -20,6 +20,11 @@ public class StudentServiceTest {
 
     @Test
     void testGetAll() {
-        assertEquals(3, studentService.getAllStudents().size());
+        assertEquals(5, studentService.getAllStudents().size());
+    }
+
+    @Test
+    void testGetByDept() {
+        assertEquals(2, studentService.getStudentsByDepartment("Physics").size());
     }
 }
